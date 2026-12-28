@@ -1,0 +1,4 @@
+interface:
+  display_name: "Truvd Run Tests"
+  short_description: "Run selected Truvd plans and summarize the evidence"
+  default_prompt: "Use $run-tests to run selected Truvd plans and summarize the evidence."

@@ -1,0 +1,67 @@
+name: Check plugins
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - run: ruby tests/package_test.rb
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install host CLIs in the runner
+        run: npm install -g @openai/codex @anthropic-ai/claude-code
+      - name: Check local plugin discovery
+        run: sh tests/clients.sh
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(vars.TRUVD_VERSIONS || '["latest"]') }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Verify and install Truvd
+        env:
+          VERSION: ${{ matrix.version }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://github.com/truvd/releases/releases
+          if [ "$VERSION" = latest ]; then
+            url="$base/latest/download"
+          else
+            url="$base/download/v${VERSION#v}"
+          fi
+          file=truvd-linux-amd64.tar.gz
+          curl -fsSL --retry 3 "$url/$file" -o "$file"
+          curl -fsSL --retry 3 "$url/checksums.txt" -o checksums.txt
+          awk -v file="$file" '$2 == file { print }' checksums.txt | sha256sum -c -
+          mkdir truvd-bin
+          tar -xzf "$file" -C truvd-bin truvd
+          echo "$PWD/truvd-bin" >> "$GITHUB_PATH"
+      - name: Test the plugin against the real MCP server
+        run: |
+          truvd --version
+          ruby tests/integration/mcp_test.rb

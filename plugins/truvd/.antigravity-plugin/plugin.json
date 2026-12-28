@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "truvd",
+  "displayName": "Truvd",
+  "version": "0.1.0",
+  "author": { "name": "Truvd" },
+  "description": "Create reusable YAML test plans from your code, run selected developer flows and investigate failures using the local Truvd MCP server.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Create Truvd tests for my changes.",
+    "Run the Truvd plans affected by this diff.",
+    "Explain the last failed Truvd run."
+  ]
+}

@@ -1,0 +1,6 @@
+name: A buyer sees the receipt
+steps:
+  - name: The receipt shows the paid state
+    browser:
+      - open: "${APP_URL}/orders/${ORDER_ID}"
+      - see: Payment received

@@ -1,0 +1,7 @@
+name: A buyer can see a paid order
+steps:
+  - name: The order API reports the payment
+    api: GET ${API_URL}/orders/${ORDER_ID}
+    expect:
+      status: 200
+      body.state: paid

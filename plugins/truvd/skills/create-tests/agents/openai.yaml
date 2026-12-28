@@ -1,0 +1,4 @@
+interface:
+  display_name: "Truvd Create Tests"
+  short_description: "Write reusable Truvd plans for a feature or diff"
+  default_prompt: "Use $create-tests to write reusable Truvd plans for a feature or diff."

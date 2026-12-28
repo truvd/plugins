@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "truvd": { "command": "truvd", "args": ["mcp"] }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "truvd",
+  "owner": {
+    "name": "Truvd"
+  },
+  "plugins": [
+    {
+      "name": "truvd",
+      "source": "./plugins/truvd",
+      "description": "Create, run and debug Truvd plans."
+    }
+  ],
+  "metadata": {
+    "description": "Developer flow testing with Truvd"
+  }
+}

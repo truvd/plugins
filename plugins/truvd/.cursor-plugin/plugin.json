@@ -1,0 +1,11 @@
+{
+  "name": "truvd",
+  "displayName": "Truvd",
+  "version": "0.1.0",
+  "author": { "name": "Truvd" },
+  "description": "Create, run and debug Truvd test plans with your local Truvd CLI.",
+  "keywords": ["testing", "truvd", "mcp"],
+  "logo": "assets/icon.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

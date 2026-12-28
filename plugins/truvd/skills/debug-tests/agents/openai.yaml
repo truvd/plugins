@@ -1,0 +1,4 @@
+interface:
+  display_name: "Truvd Debug Tests"
+  short_description: "Trace a Truvd failure to its first mismatch"
+  default_prompt: "Use $debug-tests to trace a Truvd failure to its first mismatch."

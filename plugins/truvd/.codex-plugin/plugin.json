@@ -1,0 +1,21 @@
+{
+  "name": "truvd",
+  "version": "0.1.0",
+  "description": "Create, run and debug Truvd test plans with your local Truvd CLI.",
+  "author": {
+    "name": "Truvd"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Truvd",
+    "shortDescription": "Test developer flows with reusable YAML plans",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Create Truvd tests for my changes.",
+      "Run the Truvd plans affected by this diff.",
+      "Explain the last failed Truvd run."
+    ],
+    "logo": "./assets/icon.png"
+  }
+}
