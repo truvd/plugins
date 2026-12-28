@@ -1,8 +1,8 @@
 # Truvd
 
 Create, run and debug tests from the project you have open. The plugin starts
-`truvd mcp` over standard input and output. Install a CLI build that exposes
-`validate_plan` and ensure the editor can find `truvd` on its PATH. Open the
+`truvd mcp` over standard input and output. Install Truvd 0.5.0
+or newer and ensure the editor can find `truvd` on its PATH. Open the
 project root containing `truvd-plans/`. For a new project, run `truvd init` there.
 
 | Skill | Try asking |

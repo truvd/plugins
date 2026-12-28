@@ -11,18 +11,16 @@ and output. The plugin has no background service or extra runtime dependency.
 
 ## Before installing
 
-Use a Truvd build that exposes the **validate_plan** MCP tool. The older 0.5.0
-archive tested during development lacks this tool. If developing beside the
-Truvd source repository, build the current CLI from this repository root.
+Install Truvd 0.5.0 or newer, which has the **validate_plan** tool:
 
 ```sh
-mkdir -p "$HOME/.local/bin"
-(cd ../truvd && go build -o "$HOME/.local/bin/truvd" ./cmd/truvd)
-export PATH="$HOME/.local/bin:$PATH"
-truvd validate --help
+curl -fsSL https://raw.githubusercontent.com/truvd/releases/main/install.sh | sh
+truvd --version
 ```
 
-Ensure your editor also has that PATH. Restart it after changing the CLI.
+On Windows, see [how to install](https://github.com/truvd/releases#install-or-update).
+
+Ensure your editor finds `truvd` on its PATH. Restart it after an update.
 Open your application project at its root. Run `truvd init` there once if it
 has no Truvd project. Avoid registering the same server manually and through
 the plugin in the same client.
@@ -98,8 +96,8 @@ behavior, follow the [manual scenarios](tests/scenarios/README.md).
 GitHub Actions runs the package and client checks plus Linux MCP integration
 tests on pull requests, main, version tags and manual runs. Set the repository
 variable `TRUVD_VERSIONS` to a JSON array of compatible public release versions
-to test more than one. It defaults to `["latest"]`. The integration job will
-fail until the selected release supplies `validate_plan`.
+to test more than one. It defaults to `["latest"]`. They must
+be 0.5.0 or newer.
 
 ## Maintaining the plugin
 
