@@ -14,7 +14,7 @@ and output. The plugin has no background service or extra runtime dependency.
 Install Truvd 0.5.0 or newer, which has the **validate_plan** tool:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/truvd/releases/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/truvd/releases/release/install.sh | sh
 truvd --version
 ```
 
@@ -94,7 +94,7 @@ Antigravity when `agy` is installed. Verify Cursor in the editor. For model
 behavior, follow the [manual scenarios](tests/scenarios/README.md).
 
 GitHub Actions runs the package and client checks plus Linux MCP integration
-tests on pull requests, main, version tags and manual runs. Set the repository
+tests on pull requests, `master`, `release`, version tags and manual runs. Set the repository
 variable `TRUVD_VERSIONS` to a JSON array of compatible public release versions
 to test more than one. It defaults to `["latest"]`. They must
 be 0.5.0 or newer.

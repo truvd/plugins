@@ -1,7 +1,7 @@
 name: Check plugins
 on:
   push:
-    branches: [main]
+    branches: [master, release]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
