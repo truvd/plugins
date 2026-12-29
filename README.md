@@ -14,7 +14,7 @@ and output. The plugin has no background service or extra runtime dependency.
 Install Truvd 0.5.0 or newer, which has the **validate_plan** tool:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/truvd/releases/release/install.sh | sh
+curl -fsSL https://truvd.com/install.sh | sh
 truvd --version
 ```
 
