@@ -1,7 +1,7 @@
 name: The payment was recorded once
 steps:
   - name: One settled payment exists for this order
-    db: "${DATABASE_URL}"
+    postgres: shop
     query: select state from payments where order_id = ${ORDER_ID}
     expect:
       rows: 1
