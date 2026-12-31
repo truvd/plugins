@@ -11,10 +11,11 @@ class McpTest < Minitest::Test
   INPUTS = {
     "list_plans" => %w[path find tag], "get_plan" => %w[path],
     "create_plan" => %w[path yaml], "validate_plan" => %w[path],
-    "list_environments" => [], "run_plan" => %w[path paths test tag environment],
+    "list_environments" => [], "run_plan" => %w[path paths tests tag environment],
     "answer_question" => %w[id answer], "list_runs" => %w[path],
     "get_result" => %w[run test]
   }.freeze
+  NEWER = %w[edit_plan].freeze # the skills use it only if the server has it
 
   def setup
     @project = Dir.mktmpdir("truvd-test")
@@ -69,7 +70,7 @@ class McpTest < Minitest::Test
     used = Dir["#{PLUGIN}/skills/*/SKILL.md"].flat_map do |file|
       File.read(file).scan(/`([a-z]+_[a-z_]+)`/).flatten
     end
-    assert_empty used.uniq - INPUTS.keys
+    assert_empty used.uniq - INPUTS.keys - NEWER
   end
 
   def test_examples_validate_without_external_services
