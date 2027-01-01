@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Added setup-github-actions to configure Truvd checks on pull requests.
+
 ## 0.2.0
 
 - Result history now uses `list_results` and its `results` field. Update the CLI and plugin together.

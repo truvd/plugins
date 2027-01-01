@@ -26,7 +26,7 @@ claude plugin validate "$root/plugins/truvd"
 claude plugin marketplace add "$root"
 claude plugin install truvd@truvd
 claude plugin details truvd@truvd > inventory.txt
-for item in get-started create-tests run-tests debug-tests 'MCP servers (1)  truvd'; do
+for item in get-started create-tests run-tests debug-tests setup-github-actions 'MCP servers (1)  truvd'; do
   grep -Fq "$item" inventory.txt || { cat inventory.txt; exit 1; }
 done
 echo "Codex and Claude Code loaded Truvd."
@@ -36,7 +36,7 @@ if command -v agy >/dev/null; then
   ruby -rjson -e '
     report = JSON.parse(File.read("validation.json"))
     components = report.fetch("components")
-    abort "Unexpected inventory" unless components["skills"] == 4 && components["mcpServers"] == 1
+    abort "Unexpected inventory" unless components["skills"] == 5 && components["mcpServers"] == 1
     report.fetch("findings", []).to_a.each do |issue|
       next if issue["severity"] == "warning" && issue["file"] == ".mcp.json"
       abort issue.inspect

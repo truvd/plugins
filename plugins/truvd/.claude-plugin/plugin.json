@@ -1,6 +1,6 @@
 {
   "name": "truvd",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Set up, create, run and debug Truvd test plans with your local Truvd CLI.",
   "author": {
     "name": "Truvd"

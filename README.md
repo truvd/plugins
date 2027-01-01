@@ -5,8 +5,10 @@ the local Truvd CLI to turn application behavior into reusable YAML tests. Truvd
 
 > Set up Truvd and test my app locally.
 
-The four [shared skills](plugins/truvd/skills) handle setup, test creation, selected
-runs and failure diagnosis. They use the local MCP server over standard input
+> Set up Truvd to run my tests on every pull request.
+
+The five [shared skills](plugins/truvd/skills) handle setup, test creation, selected
+runs, failure diagnosis and [GitHub Actions](https://github.com/truvd/action) setup. They use the local MCP server over standard input
 and output. The plugin has no background service or extra runtime dependency.
 
 ## First run

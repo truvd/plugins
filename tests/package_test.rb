@@ -5,7 +5,7 @@ require "minitest/autorun"
 class PackageTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
   PLUGIN = File.join(ROOT, "plugins/truvd")
-  SKILLS = %w[create-tests debug-tests get-started run-tests].freeze
+  SKILLS = %w[create-tests debug-tests get-started run-tests setup-github-actions].freeze
 
   def read_json(path)
     JSON.parse(File.read(path))

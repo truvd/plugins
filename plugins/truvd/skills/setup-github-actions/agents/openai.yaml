@@ -1,0 +1,4 @@
+interface:
+  display_name: "Truvd GitHub Actions"
+  short_description: "Run Truvd tests on pull requests"
+  default_prompt: "Use $setup-github-actions to run Truvd on every pull request."
