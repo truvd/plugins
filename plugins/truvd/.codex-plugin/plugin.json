@@ -1,6 +1,6 @@
 {
   "name": "truvd",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
   "author": {
     "name": "Truvd"

@@ -9,7 +9,9 @@ Work in the application root. Respect the requested scope. For setup alone, stop
 
 ## Connect
 
-If `detect_project` is available, start there. Otherwise check `truvd --version` and `truvd project detect --help`. Check the user install directory before reinstalling. If the CLI is missing and installation is authorized, use the official installer in a normal user shell:
+**Plugin 0.3.3 is made for Truvd 0.7.11 or newer.** Run `truvd --version` in the terminal, also when the Truvd tools are connected, because the two can be different copies. An older version is no reason to stop or to wait for an answer. Carry on with what is installed, and take command names from its `truvd --help`, since older versions use other names. In the final report, add one line: the installed version, the version this plugin is made for, and the install command below, which also updates. Update only if the user says yes.
+
+Then start with `detect_project` if it is available, otherwise with `truvd project detect --help`. Check the user install directory before reinstalling. If the CLI is missing and installation is authorized, use the official installer in a normal user shell:
 
 - macOS/Linux: `curl -fsSL https://truvd.com/install.sh | sh` (default executable `$HOME/.local/bin/truvd`).
 - Windows PowerShell: `irm https://truvd.com/install.ps1 | iex` (default executable `$env:LOCALAPPDATA\Programs\truvd\truvd.exe`).

@@ -31,6 +31,8 @@ class PackageTest < Minitest::Test
       [host, manifest]
     end
     assert_equal 1, manifests.values.map { |item| item["version"] }.uniq.size
+    guide = File.read("#{PLUGIN}/skills/get-started/SKILL.md")
+    assert_match(/Plugin #{Regexp.escape(manifests['claude']['version'])} is made for Truvd \d+\.\d+\.\d+ or newer/, guide)
     %w[codex cursor].each do |host|
       assert_equal "./skills/", manifests[host].fetch("skills")
       assert_equal "./.mcp.json", manifests[host].fetch("mcpServers")

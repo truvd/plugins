@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- Each plugin version names the Truvd version it is made for, now 0.7.11 or newer. With an older one the agent carries on, uses its command names and suggests the update at the end.
+
 ## 0.3.2
 
 - Describe local verification in the marketplace listings and suggest a first prompt for reviewing changes.
