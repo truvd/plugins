@@ -10,9 +10,11 @@ class McpTest < Minitest::Test
   PLUGIN = File.join(ROOT, "plugins/truvd")
   INPUTS = {
     "list_plans" => %w[path find tag], "get_plan" => %w[path],
-    "create_plan" => %w[path yaml], "validate_plan" => %w[path],
+    "detect_project" => [], "init_project" => [], "get_guide" => [],
+    "configure_app" => %w[app_url api_url],
+    "create_plan" => %w[path yaml create_only], "validate_plan" => %w[path],
     "list_environments" => [], "run_plan" => %w[path paths tests tag environment],
-    "answer_question" => %w[id answer], "list_runs" => %w[path],
+    "answer_question" => %w[id answer], "list_results" => %w[path],
     "get_result" => %w[run test]
   }.freeze
   NEWER = %w[edit_plan].freeze # the skills use it only if the server has it
@@ -21,8 +23,6 @@ class McpTest < Minitest::Test
     @project = Dir.mktmpdir("truvd-test")
     server = JSON.parse(File.read("#{PLUGIN}/.mcp.json")).fetch("mcpServers").fetch("truvd")
     command = server.fetch("command")
-    output, status = Open3.capture2e(command, "init", chdir: @project)
-    assert status.success?, output
     @input, @output, @process = Open3.popen2(command, *server.fetch("args"), chdir: @project)
     @id = 0
     rpc("initialize", protocolVersion: "2025-06-18", capabilities: {},
@@ -30,6 +30,7 @@ class McpTest < Minitest::Test
     @input.puts JSON.generate(jsonrpc: "2.0", method: "notifications/initialized")
     @tools = rpc("tools/list").fetch("tools").to_h { |tool| [tool["name"], tool] }
     assert @tools.key?("validate_plan"), "Upgrade Truvd. This plugin requires validate_plan."
+    assert call("init_project").fetch("initialized")
   end
 
   def teardown
@@ -67,10 +68,23 @@ class McpTest < Minitest::Test
       assert_empty inputs - properties.keys, name
     end
     assert @tools.dig("validate_plan", "annotations", "readOnlyHint")
+    assert @tools.dig("detect_project", "annotations", "readOnlyHint")
     used = Dir["#{PLUGIN}/skills/*/SKILL.md"].flat_map do |file|
       File.read(file).scan(/`([a-z]+_[a-z_]+)`/).flatten
     end
     assert_empty used.uniq - INPUTS.keys - NEWER
+  end
+
+  def test_repeat_setup_preserves_local_values_and_plans
+    assert_empty call("list_plans").fetch("plans")
+    url = "http://127.0.0.1:7319"
+    assert_equal url, call("configure_app", api_url: url)["api_url"]
+    yaml = File.read("#{ROOT}/tests/fixtures/approval.yaml")
+    assert call("create_plan", path: "review", yaml: yaml, create_only: true)["saved"]
+    assert call("init_project").fetch("initialized")
+    assert_equal url, call("configure_app", api_url: url)["api_url"]
+    assert_equal url, call("detect_project")["api_url"]
+    assert_equal yaml, call("get_plan", path: "review")["yaml"]
   end
 
   def test_examples_validate_without_external_services
@@ -108,7 +122,7 @@ class McpTest < Minitest::Test
       assert_equal status, result.fetch("status")
       ids[status] = result.fetch("run")
     end
-    history = call("list_runs", path: "review").fetch("runs")
+    history = call("list_results", path: "review").fetch("results")
     assert_equal ids.values.sort, history.map { |row| row.dig("run", "id") }.sort
     failed = call("get_result", run: ids["failed"])
     assert_equal "failed", failed["status"]

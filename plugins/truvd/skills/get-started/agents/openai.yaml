@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set up Truvd"
+  short_description: "Connect a local app and run its first tests"
+  default_prompt: "Use $get-started to set up Truvd and test my app locally."

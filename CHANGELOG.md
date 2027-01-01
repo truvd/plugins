@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.2.0 (unreleased)
+
+- Result history now uses `list_results` and its `results` field. Update the CLI and plugin together.
+- Added get-started for local project discovery, configuration and first app tests.
+
+## 0.1.0
 
 - Added shared skills for creating, running and diagnosing Truvd test plans.
 - Added Codex, Claude Code, Cursor and Antigravity plugin manifests.

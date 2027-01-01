@@ -3,27 +3,20 @@
 One plugin for **Codex, Claude Code, Cursor and Google Antigravity**. It uses
 the local Truvd CLI to turn application behavior into reusable YAML tests. Truvd is in beta.
 
-> Create Truvd tests for my checkout changes. Cover duplicate payments and validate without running.
+> Set up Truvd and test my app locally.
 
-The three [shared skills](plugins/truvd/skills) handle test creation, selected
+The four [shared skills](plugins/truvd/skills) handle setup, test creation, selected
 runs and failure diagnosis. They use the local MCP server over standard input
 and output. The plugin has no background service or extra runtime dependency.
 
-## Before installing
+## First run
 
-Install Truvd 0.5.0 or newer, which has the **validate_plan** tool:
-
-```sh
-curl -fsSL https://truvd.com/install.sh | sh
-truvd --version
-```
-
-On Windows, see [how to install](https://github.com/truvd/releases#install-or-update).
-
-Ensure your editor finds `truvd` on its PATH. Restart it after an update.
-Open your application project at its root. Run `truvd init` there once if it
-has no Truvd project. Avoid registering the same server manually and through
-the plugin in the same client.
+Install the plugin, open your app’s root folder and ask the question above.
+The agent can install the CLI with permission, check local services and create
+tests for real routes. To configure without running tests, ask “Set up Truvd only.”
+If your editor needs the CLI before loading plugins, [install Truvd](https://truvd.com/docs/install/)
+and restart the editor. Use the latest CLI for automated setup. The plugin requires the setup tools and `validate_plan`.
+Avoid registering the same MCP server twice.
 
 ## Install from this checkout
 
@@ -97,7 +90,7 @@ GitHub Actions runs the package and client checks plus Linux MCP integration
 tests on pull requests, `master`, `release`, version tags and manual runs. Set the repository
 variable `TRUVD_VERSIONS` to a JSON array of compatible public release versions
 to test more than one. It defaults to `["latest"]`. They must
-be 0.5.0 or newer.
+support `detect_project`, `init_project`, `configure_app` and `validate_plan`.
 
 ## Maintaining the plugin
 

@@ -1,12 +1,12 @@
 # Truvd
 
-Create, run and debug tests from the project you have open. The plugin starts
-`truvd mcp` over standard input and output. Install Truvd 0.5.0
-or newer and ensure the editor can find `truvd` on its PATH. Open the
-project root containing `truvd-plans/`. For a new project, run `truvd init` there.
+Open your app’s root folder. The setup skill checks for the local CLI and can install it with permission. If the editor cannot load the plugin, install Truvd first and restart it. The latest CLI supports automated setup.
+
+Claude Code: `/plugin install truvd --marketplace truvd/plugins`
 
 | Skill | Try asking |
 | --- | --- |
+| get-started | Set up Truvd and test my app locally. |
 | create-tests | Create a Truvd test for repeated payments. Validate it without running it. |
 | run-tests | Run the Truvd checkout plans on local and summarize the failures. |
 | debug-tests | Explain the last failed Truvd checkout run using the saved evidence. |

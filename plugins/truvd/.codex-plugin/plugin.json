@@ -1,7 +1,7 @@
 {
   "name": "truvd",
-  "version": "0.1.0",
-  "description": "Create, run and debug Truvd test plans with your local Truvd CLI.",
+  "version": "0.2.0",
+  "description": "Set up, create, run and debug Truvd test plans with your local Truvd CLI.",
   "author": {
     "name": "Truvd"
   },
@@ -12,8 +12,8 @@
     "shortDescription": "Test developer flows with reusable YAML plans",
     "category": "Developer Tools",
     "defaultPrompt": [
+      "Set up Truvd and test my app locally.",
       "Create Truvd tests for my changes.",
-      "Run the Truvd plans affected by this diff.",
       "Explain the last failed Truvd run."
     ],
     "logo": "./assets/icon.png"

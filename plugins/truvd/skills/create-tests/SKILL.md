@@ -5,7 +5,7 @@ description: Create or extend reusable Truvd YAML plans for a feature, bug fix o
 
 # Create Truvd tests
 
-Work from the application project root. Use the Truvd MCP server's instructions for syntax and its tools for plans. If the server lacks `validate_plan`, explain that the CLI needs updating. For a new project, confirm the intended root and use `truvd init` there when project setup is in scope.
+Work from the application project root. Use the Truvd MCP server's instructions for syntax and its tools for plans. If the server lacks `validate_plan`, explain that the CLI needs updating. For a new project, confirm the intended root and use `init_project` there when project setup is in scope.
 
 1. Trace the requested behavior through the diff, handler, validation, permissions and persistence. Include staged and unstaged changes when relevant. Identify observable outcomes from requirements and existing contracts. If the contract is ambiguous, make the uncertainty explicit before encoding it.
 2. Call `list_plans`, then `get_plan` for likely matches. Reuse setup and helpers, preserve unrelated edits and avoid duplicating coverage. Check available names with `list_environments`. Keep credentials in environment references, never in YAML or responses.
