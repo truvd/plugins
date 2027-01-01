@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- End every setup and run with `truvd open`, which shows what each step sent and got.
+- Test things the app must refuse, and not only what should work.
+- Use an empty temporary database when the app allows it, and write tests that can run again.
+- Stop with the install command when Truvd is missing, and write no plan that was not validated.
+
 ## 0.3.0
 
 - Added setup-github-actions to configure Truvd checks on pull requests.

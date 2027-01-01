@@ -1,6 +1,6 @@
 ---
 name: get-started
-description: Set up Truvd in a new or existing app, connect a local web app or API, and optionally create and run the first tests. Use for initial onboarding, missing CLI or local setup problems. For routine runs use run-tests.
+description: Always use this first when someone asks to set up Truvd or to test an app that has no Truvd plans yet. Installs the CLI, connects the local app, writes and runs the first tests, and shows the proof. Also for a missing CLI or local setup problems. For routine runs use run-tests.
 ---
 
 # Set up Truvd
@@ -14,13 +14,15 @@ If `detect_project` is available, start there. Otherwise check `truvd --version`
 - macOS/Linux: `curl -fsSL https://truvd.com/install.sh | sh` (default executable `$HOME/.local/bin/truvd`).
 - Windows PowerShell: `irm https://truvd.com/install.ps1 | iex` (default executable `$env:LOCALAPPDATA\Programs\truvd\truvd.exe`).
 
+Ask for that permission plainly, and run one command at a time so that it is easy to approve. If Truvd can't be installed or run, stop here: give the one install command, and say that nothing was tested. Never write a plan that Truvd has not validated.
+
 Use the installed absolute path if PATH has not refreshed. Verify the version. Never change global permissions. If the host cannot reconnect MCP, continue via CLI in this session. If connected tools lack `validate_plan` or setup, update the CLI with permission and reconnect. If the installed CLI lacks `truvd project detect` after that, explain the version requirement and stop.
 
 ## Find the app
 
 1. Check the reported root against the user's workspace. For a monorepo, identify the intended package from the request and workspace scripts. If several are plausible, ask which to test. Never set up an unrelated parent project.
 2. Inspect manifests, development scripts, routes, existing tests, OpenAPI files and example environment variable **names**. Identify the stack, documented start command, authentication, and local services. Do not print .env contents, copy secrets, or import environments wholesale.
-3. Match ports to the actual project using server output, configuration and a known read-only route. A listening port is only a hint. Check for proxies and external dependencies. Start a reviewed local development command if in scope and safe. Avoid migrations, seed scripts and production services. Ask when the target or consequences are unclear. Stop only services you started for the run.
+3. Match ports to the actual project using server output, configuration and a known read-only route. A listening port is only a hint. Check for proxies and external dependencies. Start a reviewed local development command if in scope and safe. If the app takes another database from a variable or option, such as `DB_FILE`, start it with an empty temporary one, so that tests don't fill the developer's own data. Avoid migrations, seed scripts and production services. Ask when the target or consequences are unclear. Stop only services you started for the run.
 
 ## Configure local testing
 
@@ -35,7 +37,18 @@ Substitute the actual ports. Never assume the examples are running. If a variabl
 
 ## Test the first real workflow
 
-- Read `get_guide`, `list_plans` and relevant plans. Follow create-tests for syntax. Reuse existing coverage. Target 3–5 meaningful checks if supported by the app, starting with one safe path and a boundary case. Derive expected behavior from the contract. Check a visible business outcome or response field beyond HTTP status.
-- Use `create_plan` with create_only set to true. In CLI-only sessions, create new files exclusively, for example with Python open(path, "x"). Never replace existing files. Use readable feature paths such as catalog/product-details. Use ${API_URL} or ${APP_URL}, never inline secrets. For CLI-only sessions run `truvd guide get` and see [local examples](examples.md).
-- Call `validate_plan` on each path, then `run_plan` with explicit paths and local environment. CLI equivalents are `truvd plan validate <path>` and `truvd plan run <path>`. Inspect dependencies first. Avoid shell steps, writes, external requests, and database changes unless separately authorized and isolated. Never run all plans as a shortcut. If blocked, report the exact missing prerequisite and any validation completed.
-- Report what ran, counts, first failure, evidence location and one rerun command. Never weaken an assertion to pass, publish results, or change application code as part of setup.
+- Read `get_guide`, `list_plans` and relevant plans. Follow create-tests for syntax. Reuse existing coverage.
+- Write 3–5 meaningful tests, and **at least two of things the app must refuse**. Bugs hide there, and a list of passing good cases proves little. Read the handlers and try what they don't check: the same record twice, a negative or zero number, a missing field, no sign-in, someone else's record. Expect what a correct app does, also when the code shows that this one does not. Check a visible business outcome or a saved value beyond the HTTP status.
+- Tests through the app's own local routes may create records. Give them new values, such as ${fake_email}, and make them repeatable: compare a count with the one before, and don't use up stock or other limited data. Avoid shell steps, external requests, direct database changes and deleting data that the test did not create, unless authorized.
+- Use `create_plan` with create_only set to true. In CLI-only sessions, create new files exclusively in `truvd-plans`, for example with Python open(path, "x"). Never replace existing files. Use readable feature paths such as catalog/product-details. Use ${API_URL} or ${APP_URL}, never inline secrets. For CLI-only sessions run `truvd guide get` and see [local examples](examples.md).
+- Call `validate_plan` on each path, then `run_plan` with explicit paths and local environment. CLI equivalents are `truvd plan validate <path>` and `truvd plan run <path>`. Inspect dependencies first. Never run all plans as a shortcut. If blocked, report the exact missing prerequisite and any validation completed.
+- Never weaken an assertion to pass, publish results, or change application code as part of setup.
+
+## Show the proof
+
+Your words are not the proof, the saved run is. Keep the report short, and end it in this order:
+
+1. What was tested, with counts. For each failure: what was expected, what came back and the file to look at.
+2. Data that the tests left behind, if any, and whether the app is still running.
+3. **See it yourself:** `truvd open`, run in the app's folder. It opens every step in the browser, with what was sent and what came back. Give this command each time, also when everything passed.
+4. The command to run the tests again, and an offer: fix what failed, or put this result in the pull request.

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "truvd",
   "displayName": "Truvd",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": { "name": "Truvd" },
   "description": "Set up Truvd, create reusable YAML test plans from your code, run selected developer flows and investigate failures using the local Truvd MCP server.",
   "logo": "assets/icon.png",
