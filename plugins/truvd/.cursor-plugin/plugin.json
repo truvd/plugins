@@ -1,11 +1,24 @@
 {
   "name": "truvd",
   "displayName": "Truvd",
-  "version": "0.3.1",
-  "author": { "name": "Truvd" },
-  "description": "Set up, create, run and debug Truvd test plans with your local Truvd CLI.",
-  "keywords": ["testing", "truvd", "mcp"],
+  "version": "0.3.2",
+  "author": {
+    "name": "Truvd"
+  },
+  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
+  "keywords": [
+    "truvd",
+    "testing",
+    "ai-agents",
+    "end-to-end-testing",
+    "api-testing",
+    "github-actions",
+    "mcp"
+  ],
   "logo": "assets/icon.png",
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "homepage": "https://truvd.com",
+  "repository": "https://github.com/truvd/plugins",
+  "license": "SEE LICENSE IN LICENSE"
 }

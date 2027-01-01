@@ -1,7 +1,7 @@
 {
   "name": "truvd",
-  "version": "0.3.1",
-  "description": "Set up, create, run and debug Truvd test plans with your local Truvd CLI.",
+  "version": "0.3.2",
+  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
   "author": {
     "name": "Truvd"
   },
@@ -9,11 +9,11 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Truvd",
-    "shortDescription": "Test developer flows with reusable YAML plans",
+    "shortDescription": "Verify AI-generated changes with local tests",
     "category": "Developer Tools",
     "defaultPrompt": [
       "Set up Truvd and test my app locally.",
-      "Create Truvd tests for my changes.",
+      "Test my latest change locally with Truvd. Show what passed, failed or went untested.",
       "Explain the last failed Truvd run."
     ],
     "logo": "./assets/icon.png"

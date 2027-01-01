@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Describe local verification in the marketplace listings and suggest a first prompt for reviewing changes.
+- Add GitHub installation commands, a worked signup example and links to documentation and support.
+
 ## 0.3.1
 
 - End every setup and run with `truvd open`, which shows what each step sent and got.

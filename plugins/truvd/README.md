@@ -1,5 +1,11 @@
 # Truvd
 
+Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.
+
+> Test my latest change locally with Truvd. Show what passed, failed or went untested.
+
+[Installation guide](https://truvd.com/docs/plugins/) · [Review a sample run](https://truvd.com/guides/verify-ai-code/) · [Report a problem](https://github.com/truvd/releases/issues)
+
 Open your app’s root folder. The setup skill checks for the local CLI and can install it with permission. If the editor cannot load the plugin, install Truvd first and restart it. The latest CLI supports automated setup.
 
 Claude Code: `/plugin install truvd --marketplace truvd/plugins`

@@ -7,10 +7,10 @@
     {
       "name": "truvd",
       "source": "./plugins/truvd",
-      "description": "Create, run and debug Truvd plans."
+      "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge."
     }
   ],
   "metadata": {
-    "description": "Developer flow testing with Truvd"
+    "description": "Local testing and review for AI-generated code"
   }
 }

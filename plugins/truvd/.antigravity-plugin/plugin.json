@@ -2,13 +2,15 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "truvd",
   "displayName": "Truvd",
-  "version": "0.3.1",
-  "author": { "name": "Truvd" },
-  "description": "Set up Truvd, create reusable YAML test plans from your code, run selected developer flows and investigate failures using the local Truvd MCP server.",
+  "version": "0.3.2",
+  "author": {
+    "name": "Truvd"
+  },
+  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Set up Truvd and test my app locally.",
-    "Create Truvd tests for my changes.",
+    "Test my latest change locally with Truvd. Show what passed, failed or went untested.",
     "Explain the last failed Truvd run."
   ]
 }

@@ -1,9 +1,13 @@
 {
   "name": "truvd",
-  "version": "0.3.1",
-  "description": "Set up, create, run and debug Truvd test plans with your local Truvd CLI.",
+  "version": "0.3.2",
+  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
   "author": {
     "name": "Truvd"
   },
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://truvd.com/docs/plugins/",
+  "supportUrl": "https://github.com/truvd/releases/issues",
+  "homepage": "https://truvd.com",
+  "repository": "https://github.com/truvd/plugins"
 }

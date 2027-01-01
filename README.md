@@ -1,26 +1,56 @@
-# Truvd plugins
+# Truvd for coding agents
 
-One plugin for **Codex, Claude Code, Cursor and Google Antigravity**. It uses
-the local Truvd CLI to turn application behavior into reusable YAML tests. Truvd is in beta.
+Verify AI-generated code before you merge. Ask **Claude Code, Cursor, Codex or Google Antigravity** to test your change locally, then open the run to see what passed, what failed and what never ran.
 
-> Set up Truvd and test my app locally.
+> Test my latest change locally with Truvd. Show what passed, failed or went untested.
 
-> Set up Truvd to run my tests on every pull request.
+For example, signup may work once and fail when someone submits the same email twice. Inspect both responses and check whether the database saved a duplicate. [Walk through the example](https://truvd.com/guides/verify-ai-code/).
+
+## Install from GitHub
+
+Use the [latest Truvd CLI](https://truvd.com/docs/install/). Choose one client. The plugin includes the local MCP connection.
+
+**Claude Code**
+
+```sh
+claude plugin install truvd --marketplace truvd/plugins
+```
+
+**Codex**
+
+```sh
+codex plugin marketplace add truvd/plugins
+codex plugin add truvd@truvd
+```
+
+**Cursor**
+
+[Download the plugin ZIP](https://github.com/truvd/plugins/releases/latest/download/truvd-plugin.zip), extract it and move the `truvd` folder into `~/.cursor/plugins/local/`. Enable local plugin imports and restart Cursor. The manifest should be at `~/.cursor/plugins/local/truvd/.cursor-plugin/plugin.json`. For an existing install, move the old folder aside first.
+
+**Antigravity**
+
+[Download the plugin ZIP](https://github.com/truvd/plugins/releases/latest/download/truvd-plugin.zip) and extract it. From the directory containing the extracted `truvd` folder, run:
+
+```sh
+agy plugin install ./truvd
+```
+
+Start a new session in the app folder. Ask your agent to set up Truvd if needed. After the run, use `truvd open` to review the evidence. Read the plan too. A passing test only covers the checks it contains.
 
 The five [shared skills](plugins/truvd/skills) handle setup, test creation, selected
 runs, failure diagnosis and [GitHub Actions](https://github.com/truvd/action) setup. They use the local MCP server over standard input
 and output. The plugin has no background service or extra runtime dependency.
 
-## First run
+## Setup details
 
-Install the plugin, open your app’s root folder and ask the question above.
+Open your app’s root folder.
 The agent can install the CLI with permission, check local services and create
 tests for real routes. To configure without running tests, ask “Set up Truvd only.”
 If your editor needs the CLI before loading plugins, [install Truvd](https://truvd.com/docs/install/)
 and restart the editor. Use the latest CLI for automated setup. The plugin requires the setup tools and `validate_plan`.
 Avoid registering the same MCP server twice.
 
-## Install from this checkout
+## Install from a local checkout
 
 Run the commands for your client from this repository root. Start a new
 session in the application project after installation.
