@@ -1,7 +1,7 @@
 # Truvd plugins
 
 One plugin for **Codex, Claude Code, Cursor and Google Antigravity**. It uses
-the local Truvd CLI to turn application behavior into reusable YAML tests.
+the local Truvd CLI to turn application behavior into reusable YAML tests. Truvd is in beta.
 
 > Create Truvd tests for my checkout changes. Cover duplicate payments and validate without running.
 
