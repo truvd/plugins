@@ -1,6 +1,8 @@
 # Truvd for coding agents
 
-Verify AI-generated code before you merge. Ask **Claude Code, Cursor, Codex or Google Antigravity** to test your change locally, then open the run to see what passed, what failed and what never ran.
+Build faster, on your own or with AI. Verify your code in minutes, not by hand, and see the proof.
+
+Ask **Claude Code, Cursor, Codex or Google Antigravity** to try your change in your real app, then open the run to see what passed, what failed and what never ran.
 
 > Test my latest change locally with Truvd. Show what passed, failed or went untested.
 

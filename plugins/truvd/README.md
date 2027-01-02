@@ -1,6 +1,6 @@
 # Truvd
 
-Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.
+Build faster, on your own or with AI. Verify your code in minutes, not by hand, and see the proof. Your agent tries the change in your real app, and you see every request, database row and screenshot.
 
 > Test my latest change locally with Truvd. Show what passed, failed or went untested.
 

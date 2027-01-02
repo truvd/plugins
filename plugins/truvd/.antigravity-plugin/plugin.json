@@ -2,11 +2,11 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "truvd",
   "displayName": "Truvd",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "author": {
     "name": "Truvd"
   },
-  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
+  "description": "Build faster, on your own or with AI. Verify your code in minutes, not by hand, and see the proof. Your agent tries the change in your real app, and you see every request, database row and screenshot.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Set up Truvd and test my app locally.",

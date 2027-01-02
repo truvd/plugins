@@ -1,7 +1,7 @@
 {
   "name": "truvd",
-  "version": "0.3.3",
-  "description": "Verify AI-generated changes locally with Truvd. Run repeatable tests and review API responses, database rows and screenshots before you merge.",
+  "version": "0.3.4",
+  "description": "Build faster, on your own or with AI. Verify your code in minutes, not by hand, and see the proof. Your agent tries the change in your real app, and you see every request, database row and screenshot.",
   "author": {
     "name": "Truvd"
   },
@@ -9,7 +9,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Truvd",
-    "shortDescription": "Verify AI-generated changes with local tests",
+    "shortDescription": "Build faster and see the proof that it works",
     "category": "Developer Tools",
     "defaultPrompt": [
       "Set up Truvd and test my app locally.",
